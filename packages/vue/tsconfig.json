@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vue"],
+    "paths": {
+      "@canvas-drag/core": ["../core/index.ts"]
+    }
+  },
+  "include": ["src/**/*", "index.ts", "types/index.ts"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"]
+}

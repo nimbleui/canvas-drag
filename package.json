@@ -1,0 +1,38 @@
+{
+  "name": "canvas-drag",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r --filter=@canvas-drag/* run build",
+    "build:types": "pnpm -r --filter=@canvas-drag/* run build:types"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.11.1",
+  "dependencies": {
+    "@canvas-drag/core": "workspace:^",
+    "@canvas-drag/plugins": "workspace:^",
+    "@canvas-drag/react": "workspace:^",
+    "@canvas-drag/vue": "workspace:^",
+    "@rollup/plugin-alias": "^6.0.0",
+    "@rollup/plugin-commonjs": "^29.0.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "@types/node": "^25.0.9",
+    "@vitejs/plugin-vue": "^6.0.3",
+    "@vue/compiler-sfc": "^3.5.27",
+    "cross-env": "^10.1.0",
+    "node-sass": "^9.0.0",
+    "rollup": "^4.55.2",
+    "rollup-plugin-dts": "^6.3.0",
+    "rollup-plugin-esbuild": "^6.2.1",
+    "rollup-plugin-postcss": "^4.0.2",
+    "sass": "^1.97.2",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.2.2"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@canvas-drag/vue",
+  "version": "1.0.0",
+  "description": "vue form canvas drag",
+  "type": "module",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "unpkg": "dist/index.umd.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npx vue-tsc -p tsconfig.declaration.json && cross-env NODE_ENV=production rollup -c",
+    "build:dev": "rollup -c",
+    "watch": "rollup -c -w"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.11.1",
+  "peerDependencies": {
+    "vue": "^3.2.30",
+    "@canvas-drag/core": "workspace:^"
+  },
+  "devDependencies": {
+    "vue": "^3.5.26"
+  }
+}
