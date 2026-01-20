@@ -1,6 +1,6 @@
 {
   "name": "@canvas-drag/core",
-  "version": "1.0.1",
+  "version": "0.0.9",
   "description": "low code canvas drag",
   "type": "module",
   "main": "dist/index.cjs.js",
