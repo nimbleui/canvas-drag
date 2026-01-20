@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "build": "pnpm -r --filter=@canvas-drag/* run build",
-    "build:types": "pnpm -r --filter=@canvas-drag/* run build:types"
+    "changeset": "changeset",
+    "packages-version": "changeset version",
+    "publish": "changeset publish --registry=https://registry.npmjs.com/"
   },
   "keywords": [],
   "author": "",
@@ -14,7 +16,6 @@
   "dependencies": {
     "@canvas-drag/core": "workspace:^",
     "@canvas-drag/plugins": "workspace:^",
-    "@canvas-drag/react": "workspace:^",
     "@canvas-drag/vue": "workspace:^",
     "@rollup/plugin-alias": "^6.0.0",
     "@rollup/plugin-commonjs": "^29.0.0",
@@ -34,5 +35,8 @@
     "tslib": "^2.8.1",
     "typescript": "^5.9.3",
     "vue-tsc": "^3.2.2"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.8"
   }
 }
