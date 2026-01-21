@@ -1,6 +1,6 @@
 {
   "name": "@canvas-drag/core",
-  "version": "0.0.9",
+  "version": "1.0.0",
   "description": "low code canvas drag",
   "type": "module",
   "main": "dist/index.cjs.js",
@@ -26,6 +26,9 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "packageManager": "pnpm@10.11.1"
 }

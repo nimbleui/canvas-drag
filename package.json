@@ -7,7 +7,7 @@
     "build": "pnpm -r --filter=@canvas-drag/* run build",
     "changeset": "changeset",
     "packages-version": "changeset version",
-    "publish": "changeset publish --registry=https://registry.npmjs.com/"
+    "publish": "changeset publish"
   },
   "keywords": [],
   "author": "",

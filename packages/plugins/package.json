@@ -1,6 +1,6 @@
 {
   "name": "@canvas-drag/plugins",
-  "version": "0.0.9",
+  "version": "1.0.0",
   "description": "canvas drag plugins",
   "type": "module",
   "main": "dist/index.cjs.js",
@@ -26,7 +26,10 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "packageManager": "pnpm@10.11.1",
   "dependencies": {
     "@canvas-drag/core": "workspace:^"
