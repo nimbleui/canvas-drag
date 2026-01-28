@@ -1,8 +1,5 @@
 {
-  "extends": "./tsconfig.build.json",
-  "compilerOptions": {
-    "paths": {
-      "@canvas-drag/core": ["../core/index.ts"]
-    }
-  }
+  "extends": "../../tsconfig.base.json",
+  "include": ["src/**/*", "index.ts", "types/index.ts"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"]
 }

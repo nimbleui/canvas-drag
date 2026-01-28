@@ -1,6 +1,6 @@
 {
   "name": "@canvas-drag/plugins",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "canvas drag plugins",
   "type": "module",
   "main": "dist/index.cjs.js",
@@ -24,7 +24,17 @@
     "build:dev": "rollup -c",
     "watch": "rollup -c -w"
   },
-  "keywords": [],
+  "keywords": [
+    "vue",
+    "react",
+    "drag",
+    "low code",
+    "canvas",
+    "canvas-drag",
+    "@canvas-drag/vue",
+    "@canvas-drag/core",
+    "@canvas-drag/plugins"
+  ],
   "author": "",
   "license": "MIT",
   "publishConfig": {

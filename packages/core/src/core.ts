@@ -180,7 +180,7 @@ export function canvasDrag<T extends ElementType>(
   }
 
   function setZoom(zoom: number) {
-    context.zoom = zoom;
+    context.zoom = zoom || 0;
   }
 
   /** 销毁 */

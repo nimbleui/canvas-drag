@@ -1,5 +1,13 @@
 # @canvas-drag/vue
 
+## 1.0.3
+
+### Patch Changes
+
+- 添加搜索 keywords
+- Updated dependencies
+  - @canvas-drag/core@1.0.2
+
 ## 1.0.2
 
 ### Patch Changes

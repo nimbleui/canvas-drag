@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends ElementType">
-import { onBeforeUnmount, reactive, ref, StyleValue } from 'vue';
+import { computed, onBeforeUnmount, reactive, ref, StyleValue, watch } from 'vue';
 import { canvasDrag } from '@canvas-drag/core';
 import type {
   ElementType,
@@ -20,18 +20,23 @@ const elements = defineModel<T[]>('elements', {
 });
 /** 选择的元素ids */
 const selectIds = defineModel<string[]>('selectIds');
+/** 画布缩放比例 */
+const zoom = defineModel<number>('zoom', {
+  default: 1,
+})
 
 const emits = defineEmits<CanvasDragEmits<T>>();
 
 /** 放大缩小的八个点 */
 const handles = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
 
-const { setElement, on, destroy } = canvasDrag<T>(() => canvasRef.value, {
-  zoom: props.zoom,
+const { setElement, on, destroy, setZoom } = canvasDrag<T>(() => canvasRef.value, {
+  zoom: zoom.value,
   plugins: props.plugins,
   disabled: props.disabled,
 });
 setElement(elements.value);
+watch(zoom, setZoom)
 
 const data = reactive({
   selectBox: null as RectInfo | null,
@@ -65,10 +70,16 @@ on('drag', (elements, ids) => {
 });
 on('zoom', (res) => {
   data.zoom = res;
+  if (res.zoom != null) {
+    zoom.value = res.zoom
+  }
 });
 on('custom', (type, data) => {
   emits('custom', { type, data });
 });
+on("collision", (ids) => {
+  emits('collision', ids)
+})
 
 const getSnapLineStyle = (line: GuidesType): StyleValue => {
   return {
@@ -83,6 +94,16 @@ const getSnapLineStyle = (line: GuidesType): StyleValue => {
   };
 };
 
+const canvasStyle = computed<StyleValue>(() => {
+  const { width, height } = props
+  return {
+    transformOrigin: '0 0',
+    width: typeof width == 'number' ? `${width}px` : width,
+    height: typeof height == 'number' ? `${height}px` : height,
+    transform: `translate(${data.zoom.x}px, ${data.zoom.y}px) scale(${data.zoom.zoom})`,
+  }
+})
+
 // 销毁
 onBeforeUnmount(destroy);
 </script>
@@ -90,10 +111,7 @@ onBeforeUnmount(destroy);
 <template>
   <div
     ref="canvasRef"
-    :style="{
-      transform: `translate(${data.zoom.x}px, ${data.zoom.y}px) scale(${data.zoom.zoom})`,
-      transformOrigin: '0 0',
-    }"
+    :style="canvasStyle"
     data-drag-handle="canvas"
     class="canvas"
   >
@@ -127,6 +145,7 @@ onBeforeUnmount(destroy);
         transform: `rotate(${data.selectBounds.angle || 0}deg)`,
       }"
     >
+      <div class="handle-block"></div>
       <div
         v-for="pos in handles"
         :key="pos"
@@ -171,10 +190,9 @@ onBeforeUnmount(destroy);
 
 <style lang="scss">
 .canvas {
+  --d-color-primary: #007bff;
+
   position: relative;
-  width: 700px;
-  height: 600px;
-  background: #ccc;
   cursor: var(--d-canvas-cursor, default);
 
   &__drag {
@@ -184,16 +202,21 @@ onBeforeUnmount(destroy);
 }
 .handle {
   position: absolute;
-  border: 1px solid #007bff;
   z-index: 999999999;
-  box-sizing: border-box;
   cursor: var(--d-canvas-cursor, move);
+  
+  &-block {
+    border: 1px solid var(--d-color-primary);
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+  }
 
   &__rect {
     width: 9px;
     height: 9px;
-    background-color: #fff;
-    border: 1px solid #007bff;
+    background-color: color-mix(in srgb, var(--d-color-primary) 30%, transparent);
+    border: 1px solid var(--d-color-primary);
     z-index: 10;
     border-radius: 50%;
     box-sizing: border-box;
@@ -263,7 +286,7 @@ onBeforeUnmount(destroy);
   &__rect {
     box-sizing: border-box;
     background-color: rgba(0, 123, 255, 0.2);
-    border: 1px solid #007bff;
+    border: 1px solid var(--d-color-primary);
     pointer-events: none;
     width: 100%;
     height: 100%;
@@ -277,7 +300,7 @@ onBeforeUnmount(destroy);
   width: 8px;
   height: 8px;
   background-color: #fff;
-  border: 1px solid #007bff;
+  border: 1px solid var(--d-color-primary);
   border-radius: 50%;
   cursor: grab;
   z-index: 10;
@@ -288,7 +311,7 @@ onBeforeUnmount(destroy);
     left: 3px;
     width: 1px;
     height: 17px;
-    background-color: #007bff;
+    background-color: var(--d-color-primary);
     pointer-events: none;
   }
 }

@@ -9,6 +9,12 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@canvas-drag/vue": ["./packages/vue/index.ts"],
+      "@canvas-drag/core": ["./packages/core/index.ts"],
+      "@canvas-drag/plugins": ["./packages/plugins/index.ts"],
+    }
   }
 }

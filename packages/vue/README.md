@@ -107,12 +107,13 @@ yarn i @canvas-drag/plugins
 | scale  | 缩放   | `(data: Record<string, { width: number; height: number }>, ids: string[]) => void` | 1.0.0 |
 | rotate | 旋转   | `(data: Record<string, { angle: number }>, ids: string[]) => void`                 | 1.0.0 |
 | change | 变化   | `(data: any[]) => void`                                                            | 1.0.0 |
-| custom | 自定义 | `data: { type: string; data: any }`                                                | 1.0.0 |
+| custom | 自定义 | `(data: { type: string; data: any }) => void`                                      | 1.0.0 |
+| collision | 碰撞检查 | `(ids: string[]) => void`                                                     | 1.0.0 |
 
 ### 插槽
 
 | 名称   | 说明   | 参数类型                                  | 版本  |
-| ------ | ------ | ----------------------------------------- | ----- |
+| ------ | ------ | ---------------------------------------  | ----- |
 | item   | 项目   | `(data: {id: string; item: any}) => void` | 1.0.0 |
 | pos    | 八个点 | `() => void`                              | 1.0.0 |
 | select | 选择框 | `(data: any) => void`                     | 1.0.0 |
