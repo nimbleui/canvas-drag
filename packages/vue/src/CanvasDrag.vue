@@ -42,7 +42,7 @@ const data = reactive({
   selectBox: null as RectInfo | null,
   selectBounds: null as RectInfo | null,
   guides: [] as GuidesList,
-  zoom: { zoom: 1, x: 0, y: 0 } as { zoom: number; x: number; y: number },
+  zoom: { zoom: zoom.value, x: 0, y: 0 } as { zoom: number; x: number; y: number },
 });
 on('select', (val) => {
   selectIds.value = val;
