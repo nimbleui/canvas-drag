@@ -1,6 +1,6 @@
 {
   "name": "@canvas-drag/vue",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "vue form canvas drag",
   "type": "module",
   "main": "dist/index.cjs.js",

@@ -115,23 +115,25 @@ onBeforeUnmount(destroy);
     data-drag-handle="canvas"
     class="canvas"
   >
-    <div
-      v-for="item in elements"
-      :key="item.id"
-      :data-element-id="item.id"
-      data-drag-handle="drag"
-      class="canvas__drag"
-      :style="{
-        ...item.style,
-        width: `${item.width}px`,
-        height: `${item.height}px`,
-        left: `${item.left}px`,
-        top: `${item.top}px`,
-        transform: `rotate(${item.angle || 0}deg)`,
-      }"
-    >
-      <slot :id="item.id" name="item" :item="item"></slot>
-    </div>
+    <slot :elements="elements">
+      <div
+        v-for="item in elements"
+        :key="item.id"
+        :data-element-id="item.id"
+        data-drag-handle="drag"
+        class="canvas__drag"
+        :style="{
+          ...item.style,
+          width: `${item.width}px`,
+          height: `${item.height}px`,
+          left: `${item.left}px`,
+          top: `${item.top}px`,
+          transform: `rotate(${item.angle || 0}deg)`,
+        }"
+      >
+        <slot :id="item.id" name="item" :item="item"></slot>
+      </div>
+    </slot>
 
     <div
       v-if="data.selectBounds"

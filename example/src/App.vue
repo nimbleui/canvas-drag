@@ -1,7 +1,26 @@
 <template>
-  <CanvasDrag @collision="onCollision" class="canvas" width="700px" height="700px" :plugins="plugins" v-model:elements="elements">
-    <template #item="{item, id}">
+  <CanvasDrag @collision="onCollision" class="canvas" width="700px" height="700px" :plugins="plugins" v-model:elements="elements" v-model:zoom="zoom">
+    <!-- <template #item="{item, id}">
       <div>title: {{ item.title }} <br /> id: {{ id }}</div>
+    </template> -->
+    <template #default="{ elements }">
+      <div
+        v-for="item in elements"
+        :key="item.id"
+        :data-element-id="item.id"
+        data-drag-handle="drag"
+        class="canvas__drag"
+        :style="{
+          ...item.style,
+          width: `${item.width}px`,
+          height: `${item.height}px`,
+          left: `${item.left}px`,
+          top: `${item.top}px`,
+          transform: `rotate(${item.angle || 0}deg)`,
+        }"
+      >
+        <div>title: {{ item.title }} <br /> id: {{ item.id }}</div>
+      </div>
     </template>
   </CanvasDrag>
 </template>
@@ -39,6 +58,7 @@ const plugins = [
   selectPlugin(),
   smartGuidesPlugin()
 ]
+const zoom = ref(1.1)
 </script>
 
 <style>
