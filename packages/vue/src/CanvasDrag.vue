@@ -68,6 +68,9 @@ on('scale', (elements, ids) => {
 on('drag', (elements, ids) => {
   emits('drag', { elements, ids });
 });
+on("dragEnd", (ids) => {
+  emits('dragEnd', ids);
+})
 on('zoom', (res) => {
   data.zoom = res;
   if (res.zoom != null) {

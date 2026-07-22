@@ -235,4 +235,6 @@ export type EventTypes<T extends ElementType = ElementType> = {
   rotate: (data: Record<string, { angle: number }>, ids: string[]) => void;
   /** 画布缩放比例 */
   zoom: (data: { zoom: number; x: number; y: number }) => void;
+  /** 拖拽结束 */
+  dragEnd: (ids: string[]) => void;
 };

@@ -29,4 +29,6 @@ export interface CanvasDragEmits<T extends ElementType> {
   (e: 'collision', data: string[]): void;
   /** 对应的插件里的自定义 */
   (e: 'custom', data: { type: string; data: any }): void;
+  /** 拖拽结束 */
+  (e: 'dragEnd', ids: string[]): void
 }

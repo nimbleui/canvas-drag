@@ -94,7 +94,7 @@ export function pluginExecute<T extends PluginFunKey>(
       const { keyCode: code } = plugin;
       const check = code
         ? (keyCode && code.includes(keyCode)) ||
-          (!keyCode && code.includes('-1'))
+        (!keyCode && code.includes('-1'))
         : true;
       if (!check || (keyCode && !code)) continue;
 
@@ -104,5 +104,8 @@ export function pluginExecute<T extends PluginFunKey>(
         el.style.setProperty('--d-canvas-cursor', cursor);
       }
     }
+  }
+  if (type == 'up' && pluginContext.selectIds.length) {
+    emit("dragEnd", pluginContext.selectIds)
   }
 }
