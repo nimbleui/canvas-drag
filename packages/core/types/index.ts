@@ -206,6 +206,19 @@ export interface CanvasDragOptions {
   zoom?: number;
   /** 是否禁用画布拖拽功能，如果是true禁止所有 */
   disabled?: boolean;
+  /**
+   * 字段映射：指定从元素的哪个路径读取/写入位置信息
+   * 例如元素结构为 {id: 1, rect: {left: 2, top: 2, ...}}
+   * 则可配置 { left: 'rect.left', top: 'rect.top' }
+   * 未配置的字段默认读写元素同名的顶层属性
+   */
+  fields?: {
+    top?: string;
+    left?: string;
+    width?: string;
+    height?: string;
+    angle?: string;
+  };
 }
 
 export type EventTypes<T extends ElementType = ElementType> = {

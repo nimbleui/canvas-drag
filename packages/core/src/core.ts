@@ -7,7 +7,13 @@ import {
   PluginType,
   RectInfo,
 } from '../types';
-import { getAttrValue, getMouseSite, getRect } from './utils';
+import {
+  getAttrValue,
+  getMouseSite,
+  getRect,
+  normalizeElement,
+  denormalizeElement,
+} from './utils';
 import { pluginExecute } from './handlePlugin';
 import { createBindEvent } from './events';
 import { keyboard } from './keyboard';
@@ -39,7 +45,20 @@ export function canvasDrag<T extends ElementType>(
     hoverId: null,
   };
 
-  const { on, emit, off } = createBindEvent<EventTypes<T>>();
+  const { on, emit: rawEmit, off } = createBindEvent<EventTypes<T>>();
+  /** 出口还原：change 事件把内部元素还原成使用方传入的结构 */
+  const emit = <K extends keyof EventTypes<T>>(
+    type: K,
+    ...args: Parameters<EventTypes<T>[K]>
+  ) => {
+    if (type === 'change' && options.fields) {
+      const list = (args[0] as T[]).map((el) =>
+        denormalizeElement(el, options.fields),
+      );
+      return rawEmit(type, ...([list] as unknown as Parameters<EventTypes<T>[K]>));
+    }
+    return rawEmit(type, ...args);
+  };
   const removeKey = keyboard((key, type) => {
     if (options.disabled || (context.keyCode == key && type == 'down')) return;
     if (type == 'down') context.keyCode = key;
@@ -166,17 +185,14 @@ export function canvasDrag<T extends ElementType>(
 
   /** 添加元素 */
   function addElement(el: T | T[]) {
-    if (Array.isArray(el)) {
-      for (let i = 0; i < el.length; i++) {
-        state.elements.push(el[i]);
-      }
-      return;
+    const list = Array.isArray(el) ? el : [el];
+    for (let i = 0; i < list.length; i++) {
+      state.elements.push(normalizeElement(list[i], options.fields));
     }
-    state.elements.push(el);
   }
   /** 设置元素 */
   function setElement(els: T[]) {
-    state.elements = els;
+    state.elements = els.map((item) => normalizeElement(item, options.fields));
   }
 
   function setZoom(zoom: number) {

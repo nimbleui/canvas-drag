@@ -1,13 +1,13 @@
-<script setup lang="ts" generic="T extends ElementType">
+<script setup lang="ts" generic="T extends CanvasElement">
 import { computed, onBeforeUnmount, reactive, ref, StyleValue, watch } from 'vue';
-import { canvasDrag } from '@canvas-drag/core';
+import { canvasDrag, getByPath } from '@canvas-drag/core';
 import type {
   ElementType,
   GuidesList,
   GuidesType,
   RectInfo,
 } from '@canvas-drag/core';
-import type { CanvasDragEmits, CanvasDragProps } from './types';
+import type { CanvasDragEmits, CanvasDragProps, CanvasElement } from './types';
 
 defineOptions({ name: 'CanvasDrag' });
 const canvasRef = ref<HTMLElement>();
@@ -30,12 +30,13 @@ const emits = defineEmits<CanvasDragEmits<T>>();
 /** 放大缩小的八个点 */
 const handles = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
 
-const { setElement, on, destroy, setZoom } = canvasDrag<T>(() => canvasRef.value, {
+const { setElement, on, destroy, setZoom } = canvasDrag<T & ElementType>(() => canvasRef.value, {
   zoom: zoom.value,
   plugins: props.plugins,
   disabled: props.disabled,
+  fields: props.fields,
 });
-setElement(elements.value);
+setElement(elements.value as (T & ElementType)[]);
 watch(zoom, setZoom)
 
 const data = reactive({
@@ -107,6 +108,22 @@ const canvasStyle = computed<StyleValue>(() => {
   }
 })
 
+/** 根据 fields 映射从元素上读取位置信息，未配置则取同名顶层属性 */
+const getItemRect = (item: T) => {
+  const fields = props.fields;
+  const read = (key: 'top' | 'left' | 'width' | 'height' | 'angle') => {
+    const path = fields?.[key];
+    return path ? getByPath(item, path) : (item as any)[key];
+  };
+  return {
+    top: read('top'),
+    left: read('left'),
+    width: read('width'),
+    height: read('height'),
+    angle: read('angle'),
+  };
+};
+
 // 销毁
 onBeforeUnmount(destroy);
 </script>
@@ -127,11 +144,11 @@ onBeforeUnmount(destroy);
         class="canvas__drag"
         :style="{
           ...item.style,
-          width: `${item.width}px`,
-          height: `${item.height}px`,
-          left: `${item.left}px`,
-          top: `${item.top}px`,
-          transform: `rotate(${item.angle || 0}deg)`,
+          width: `${getItemRect(item).width}px`,
+          height: `${getItemRect(item).height}px`,
+          left: `${getItemRect(item).left}px`,
+          top: `${getItemRect(item).top}px`,
+          transform: `rotate(${getItemRect(item).angle || 0}deg)`,
         }"
       >
         <slot :id="item.id" name="item" :item="item"></slot>

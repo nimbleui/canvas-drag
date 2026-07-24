@@ -1,4 +1,11 @@
-import type { ElementType, EventTypes, Plugin } from '@canvas-drag/core';
+import type { CanvasDragOptions, EventTypes, Plugin } from '@canvas-drag/core';
+
+/**
+ * 画布元素：仅要求 id，其余字段任意。
+ * 位置信息可以直接放在顶层 top/left/width/height，
+ * 也可以通过 fields 映射到任意嵌套路径（如 rect.left）。
+ */
+export type CanvasElement = { id: string;[key: string]: any };
 
 export interface CanvasDragProps {
   /** 画布的宽度 */
@@ -9,6 +16,11 @@ export interface CanvasDragProps {
   plugins: Plugin[];
   /** 是否禁用画布拖拽功能，如果是true禁止所有 */
   disabled?: boolean;
+  /**
+   * 字段映射：指定从元素的哪个路径读取/写入位置信息
+   * 例如元素结构为 {id: 1, rect: {left: 2, top: 2}} 时可配置 { left: 'rect.left', top: 'rect.top' }
+   */
+  fields?: CanvasDragOptions['fields'];
 }
 
 export interface GetParameter<T extends any[]> {
@@ -16,7 +28,7 @@ export interface GetParameter<T extends any[]> {
   elements: T['0'];
 }
 
-export interface CanvasDragEmits<T extends ElementType> {
+export interface CanvasDragEmits<T extends CanvasElement> {
   /** 元素拖拽 */
   (e: 'drag', data: GetParameter<Parameters<EventTypes['drag']>>): void;
   /** 元素缩放 */
